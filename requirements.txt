@@ -1,0 +1,10 @@
+pandas
+numpy
+pyqt6
+plotly
+matplotlib
+seaborn
+openpyxl
+sqlalchemy
+scipy
+fpdf
