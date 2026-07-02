@@ -1,0 +1,26 @@
+id,customer_name,city,country,segment
+1,Aditya Kumar,Mumbai,India,Enterprise
+2,Priya Sharma,Delhi,India,SMB
+3,Ravi Patel,Chennai,India,Enterprise
+4,Sneha Iyer,Bangalore,India,Retail
+5,Vikram Singh,Hyderabad,India,SMB
+6,Ananya Reddy,Pune,India,Enterprise
+7,Arjun Mehta,Kolkata,India,Retail
+8,Deepa Nair,Ahmedabad,India,SMB
+9,Suresh Gupta,Jaipur,India,Enterprise
+10,Kavitha Krishnan,Coimbatore,India,Retail
+11,Rajesh Verma,Lucknow,India,SMB
+12,Meera Bose,Surat,India,Enterprise
+13,Harish Pillai,Kochi,India,Retail
+14,Nithya Sundar,Madurai,India,SMB
+15,Karthik Rajan,Nagpur,India,Enterprise
+16,Divya Menon,Mysore,India,Retail
+17,Arun Mishra,Indore,India,SMB
+18,Bhavna Chandra,Vadodara,India,Enterprise
+19,Manoj Tripathi,Patna,India,Retail
+20,Shalini Agarwal,Chandigarh,India,SMB
+21,Pramod Joshi,Bhopal,India,Enterprise
+22,Lakshmi Balaji,Visakhapatnam,India,Retail
+23,Ganesh Naik,Nashik,India,SMB
+24,Radha Pillai,Thiruvananthapuram,India,Enterprise
+25,Venkat Subramaniam,Salem,India,Retail

@@ -1,0 +1,31 @@
+id,product_name,category,price,stock
+1,Laptop Pro 15,Electronics,75000.00,45
+2,Wireless Mouse,Electronics,1200.00,200
+3,USB-C Hub,Electronics,2500.00,150
+4,Mechanical Keyboard,Electronics,4500.00,80
+5,27-inch Monitor,Electronics,28000.00,30
+6,Noise-Cancel Headphones,Electronics,12000.00,60
+7,Tablet 10-inch,Electronics,35000.00,40
+8,Webcam HD,Electronics,3200.00,90
+9,External SSD 1TB,Electronics,8500.00,70
+10,Smart Speaker,Electronics,6000.00,55
+11,Office Chair,Furniture,15000.00,25
+12,Standing Desk,Furniture,42000.00,10
+13,Bookshelf Unit,Furniture,8000.00,35
+14,Filing Cabinet,Furniture,11000.00,20
+15,White Board,Furniture,4500.00,50
+16,A4 Paper Ream (500 sheets),Stationery,250.00,500
+17,Ballpoint Pen Set,Stationery,150.00,1000
+18,Sticky Notes Pack,Stationery,80.00,800
+19,Stapler Heavy Duty,Stationery,450.00,200
+20,Notebook A5 (Pack of 5),Stationery,320.00,400
+21,Antivirus 1yr License,Software,3500.00,999
+22,MS Office Suite,Software,9999.00,999
+23,VPN Annual Plan,Software,2200.00,999
+24,Cloud Storage 1TB/yr,Software,1800.00,999
+25,Project Mgmt Tool,Software,5500.00,999
+26,Hand Sanitizer 500ml,Supplies,180.00,600
+27,Face Masks (50 pack),Supplies,300.00,400
+28,Coffee Beans 1kg,Supplies,850.00,200
+29,Water Purifier,Supplies,12000.00,30
+30,First Aid Kit,Supplies,650.00,100

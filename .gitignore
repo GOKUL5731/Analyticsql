@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.spec
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sixth/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Large binary archives (not suitable for Git)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Compiled C binaries
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+
+# Build artifacts (PyInstaller)
+AnalyticsCompiler/
+build/
+dist/
+
+# Database (generated at runtime)
+database/*.db
+
+# Exports (generated at runtime)
+exports/*.pdf
+exports/*.xlsx
+exports/*.png
+exports/*.dot
+exports/*.csv
+
+# Vosk model (too large for Git, user downloads separately)
+models/vosk_model/
+
+# Session files
+sessions/
+
+# History and favorites (user-specific runtime data)
+history/*.json
+favorites/*.qry
+
+# Config (user-specific settings - optional, uncomment to track)
+# config/
+
+# Logs
+*.log

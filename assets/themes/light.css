@@ -1,0 +1,70 @@
+/* GTK4 Light Theme for Analytics Compiler */
+window {
+    background-color: #f5f5f5; /* Soft gray background */
+    color: #333333;
+}
+
+.title-large {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #0056b3; /* Blue accent */
+}
+
+.welcome-text {
+    font-size: 1.2em;
+    color: #666666;
+}
+
+.toolbar-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.rounded-input {
+    border-radius: 20px;
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #0056b3;
+}
+
+button.flat {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 8px 12px;
+    color: #333333;
+}
+
+button.flat:hover {
+    background-color: #e0e0e0;
+    border-radius: 8px;
+}
+
+.suggested-action {
+    background-color: #0056b3;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.suggested-action:hover {
+    background-color: #004494;
+}
+
+.sidebar-panel {
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+}
+
+.results-panel {
+    background-color: #f5f5f5;
+}
+
+.assistant-drawer {
+    background-color: #ffffff;
+    border-left: 1px solid #e0e0e0;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+}
