@@ -41,9 +41,10 @@ static void json_escape(const char *src, char *dst, int max) {
 void schema_from_args(int argc, char *argv[], int start, int col_count_legacy, Schema *schema) {
     schema->table_count = 0;
 
-    if (start >= argc) {
+    if (start < 0 || start >= argc) return;
+    if (col_count_legacy > 0) {
         /* Legacy single-table format: col_count name type name type ... */
-        if (col_count_legacy <= 0 || start - 1 + col_count_legacy * 2 >= argc) return;
+        if (col_count_legacy > MAX_COLUMNS || argc - start != 2 * col_count_legacy) return;
         TableSchema *tbl = &schema->tables[0];
         strcpy(tbl->table_name, "dataset");
         tbl->column_count = 0;
@@ -165,12 +166,15 @@ int main(int argc, char *argv[]) {
             query = argv[i];
             if (schema_start == -1) {
                 schema_start = i + 1;
-                /* Legacy detection: if next arg is a small column count */
-                if (i + 1 < argc && atoi(argv[i+1]) > 0 && atoi(argv[i+1]) < 200) {
+                /* Legacy pairs have a type in position 3. A table schema has
+                   a numeric column count there, even for a single table. */
+                if (i + 3 < argc && atoi(argv[i+1]) > 0 && atoi(argv[i+1]) <= MAX_COLUMNS &&
+                    argc - i - 2 == 2 * atoi(argv[i+1]) && !isdigit((unsigned char)argv[i+3][0])) {
                     legacy_cols  = atoi(argv[++i]);
                     schema_start = i + 1;
                 }
             }
+            break; /* Column names must never be interpreted as CLI options. */
         }
 
     }

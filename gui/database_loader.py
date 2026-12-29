@@ -4,6 +4,8 @@ Supports: CSV, Excel (.xlsx), JSON, SQLite (.db).
 Stores all tables in the analytics.db SQLite database.
 """
 import pandas as pd
+from contextlib import closing
+from pathlib import Path
 import sqlite3
 import json
 import os
@@ -49,19 +51,33 @@ def load_dataset(file_path: str, table_name: str = None) -> Tuple[str, List[str]
         else:
             raise ValueError("Unsupported JSON structure")
     elif ext == ".db":
-        src_conn = sqlite3.connect(file_path)
-        tables = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table'", src_conn)
-        table_name_src = tables.iloc[0]["name"]
-        df = pd.read_sql(f"SELECT * FROM {table_name_src}", src_conn)
-        src_conn.close()
+        uri = Path(file_path).resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as src_conn:
+            first = src_conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 1"
+            ).fetchone()
+            if first is None:
+                raise ValueError("Database contains no user tables")
+            identifier = first[0].replace('"', '""')
+            df = pd.read_sql(f'SELECT * FROM "{identifier}"', src_conn)
     else:
         raise ValueError(f"Unsupported file type: {ext}")
 
-    df.columns = [_clean_col(c) for c in df.columns]
+    names = []
+    seen = set()
+    for column in df.columns:
+        base = _clean_col(str(column))
+        name = base
+        suffix = 2
+        while name in seen:
+            name = f"{base}_{suffix}"
+            suffix += 1
+        seen.add(name)
+        names.append(name)
+    df.columns = names
 
-    conn = _conn()
-    df.to_sql(table_name, conn, if_exists="replace", index=False)
-    conn.close()
+    with closing(_conn()) as conn:
+        df.to_sql(table_name, conn, if_exists="replace", index=False)
 
     schema = _infer_types(df)
     return table_name, df.columns.tolist(), schema
@@ -105,8 +121,9 @@ def get_table_preview(table_name: str, limit: int = 20) -> pd.DataFrame:
 
 
 def execute_sql(sql: str) -> pd.DataFrame:
-    conn = _conn()
+    conn = sqlite3.connect(Path(DB_PATH).resolve().as_uri() + "?mode=ro", uri=True)
     try:
+        conn.execute("PRAGMA query_only = ON")
         df = pd.read_sql_query(sql, conn)
     finally:
         conn.close()

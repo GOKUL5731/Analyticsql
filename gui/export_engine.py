@@ -2,6 +2,7 @@
 export_engine.py — Export query results to PDF (reportlab) and Excel (openpyxl).
 """
 import os
+from xml.sax.saxutils import escape
 import pandas as pd
 from datetime import datetime
 
@@ -38,22 +39,25 @@ def export_excel(df: pd.DataFrame, filename: str = None, sheet_name: str = "Resu
 
     cols = list(df.columns)
     for ci, col in enumerate(cols, 1):
-        cell = ws.cell(row=1, column=ci, value=col.replace("_", " ").title())
+        cell = ws.cell(row=1, column=ci, value=str(col).replace("_", " ").title())
+        cell.data_type = "s"
         cell.fill    = header_fill
         cell.font    = header_font
         cell.alignment = Alignment(horizontal="center")
 
-    for ri, row in enumerate(df.itertuples(index=False), 2):
+    for ri, row in enumerate(df.itertuples(index=False, name=None), 2):
         fill = alt_fill if ri % 2 == 0 else PatternFill("solid", fgColor="152A3E")
         for ci, val in enumerate(row, 1):
-            cell = ws.cell(row=ri, column=ci, value=val)
+            cell = ws.cell(row=ri, column=ci, value=None if pd.isna(val) else val)
+            if isinstance(val, str):
+                cell.data_type = "s"
             cell.fill      = fill
             cell.font      = Font(color="E0E9F5", size=10)
             cell.alignment = Alignment(horizontal="left")
 
     # Auto-width
     for ci, col in enumerate(cols, 1):
-        max_len = max(len(str(col)), *(len(str(v)) for v in df.iloc[:, ci-1]))
+        max_len = max([len(str(col))] + [len(str(v)) for v in df.iloc[:, ci-1]])
         ws.column_dimensions[get_column_letter(ci)].width = min(max_len + 4, 40)
 
     # Freeze header
@@ -107,7 +111,7 @@ def export_pdf(df: pd.DataFrame, title: str = "Query Results",
     story = []
 
     # Title
-    story.append(Paragraph(title, title_style))
+    story.append(Paragraph(escape(title), title_style))
     ts_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     story.append(Paragraph(f"Generated: {ts_str}", sub_style))
     story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#2a4a6e")))
@@ -116,13 +120,13 @@ def export_pdf(df: pd.DataFrame, title: str = "Query Results",
     # SQL
     if sql:
         story.append(Paragraph("Generated SQL:", label_style))
-        sql_safe = sql.replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>")
+        sql_safe = escape(sql).replace("\n", "<br/>")
         story.append(Paragraph(sql_safe, code_style))
 
     # Explanation
     if explanation:
         story.append(Paragraph("Query Explanation:", label_style))
-        story.append(Paragraph(explanation, body_style))
+        story.append(Paragraph(escape(explanation), body_style))
 
     # Chart image
     if chart_path and os.path.exists(chart_path):

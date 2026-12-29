@@ -1,21 +1,21 @@
 @echo off
 REM start_ide.bat — Launch the AnalyticsQL IDE
-REM This script uses the explicit Python 3.10 path to avoid MSYS2 conflicts.
+setlocal
+cd /d "%~dp0"
 
 echo ============================================
 echo   AnalyticsQL IDE - Launcher
 echo ============================================
 
-set PY_EXE="C:\Users\gokul\AppData\Local\Programs\Python\Python310\python.exe"
-set MSYS_BIN="D:\msys2\ucrt64\bin"
-
-echo [1/3] Ensuring compiler is unblocked...
-powershell -Command "Unblock-File .\compiler\compiler.exe"
-
-echo [2/3] Adding MSYS2 binaries to PATH for C compiler support...
-set PATH=%MSYS_BIN%;%PATH%
-
-echo [3/3] Launching IDE...
+set PY_EXE="%~dp0.venv\Scripts\python.exe"
+if not exist %PY_EXE% (
+    echo Create .venv and install requirements.txt first.
+    exit /b 1
+)
+if not exist compiler\compiler_runtime.exe (
+    call compiler\build-msvc.cmd || exit /b 1
+)
+echo Launching IDE...
 %PY_EXE% -m gui.app
 
 if %ERRORLEVEL% NEQ 0 (
